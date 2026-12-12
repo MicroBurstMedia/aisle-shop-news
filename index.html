@@ -34,13 +34,14 @@ body{margin:0}
 .pp{--pp-bg:#fff;--pp-surface:#f6f3ff;--pp-text:#17132b;--pp-muted:#5a5773;--pp-accent:#592acd;--pp-on-accent:#fff;--pp-blue:#306df2;--pp-coral:#fb828d;--pp-orange:#f9b45b;--pp-shade:#1b1038;--pp-radius:999px;
   --pp-font-display:Georgia,serif;--pp-font-body:system-ui,sans-serif;
   --pp-line:color-mix(in srgb,var(--pp-text) 12%,transparent);
-  --pp-gap:clamp(3.75rem,7vw,6.5rem);--pp-stack:clamp(2rem,4vw,3rem);
+  --pp-gap:clamp(3.75rem,7vw,6.5rem);--pp-stack:clamp(2rem,4vw,3rem);--pp-hdr:4.25rem;
   background:var(--pp-bg);color:var(--pp-text);font-family:var(--pp-font-body);font-size:1.0625rem;line-height:1.65;min-height:100vh;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .pp *,.pp *::before,.pp *::after{box-sizing:border-box}
 .pp img{display:block;max-width:100%}
 .pp h1,.pp h2,.pp h3,.pp blockquote,.pp p,.pp ol,.pp ul,.pp dl{margin:0}
 .pp a{color:inherit}
-.pp [id]{scroll-margin-top:5.5rem}
+.pp.has-banner{--pp-hdr:6.4rem}
+.pp [id]{scroll-margin-top:calc(var(--pp-hdr) + 1.25rem)}
 .pp :focus-visible{outline:2px solid var(--pp-accent);outline-offset:3px}
 .pp-hero :focus-visible,.pp-header:not(.is-stuck):not(.is-open) :focus-visible{outline-color:#fff}
 .pp-defs{position:absolute;width:0;height:0;overflow:hidden}
@@ -96,7 +97,7 @@ body{margin:0}
 .pp-menu-btn{display:none;background:none;border:1px solid color-mix(in srgb,currentColor 35%,transparent);color:inherit;border-radius:10px;width:2.6rem;height:2.6rem;cursor:pointer;align-items:center;justify-content:center}
 @media(max-width:52rem){
   .pp-menu-btn{display:inline-flex}.pp-account{display:none}
-  .pp-links{display:none;position:absolute;inset:4.25rem 0 auto 0;flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1.5rem 1.5rem;background:var(--pp-bg);border-bottom:1px solid var(--pp-line)}
+  .pp-links{display:none;position:absolute;inset:var(--pp-hdr) 0 auto 0;flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1.5rem 1.5rem;background:var(--pp-bg);border-bottom:1px solid var(--pp-line)}
   .pp-header.is-open .pp-links{display:flex}
   .pp-links a:not(.pp-btn){padding:.95rem 0;border-bottom:1px solid var(--pp-line)}
   .pp-links .pp-btn{margin-top:1rem}
@@ -106,7 +107,7 @@ body{margin:0}
 .pp-hero{position:relative;display:grid;align-items:center;overflow:hidden;min-height:min(100svh,52rem);color:#fff;--pp-text:#fff;--pp-muted:#ddd8f2;--pp-line:rgb(255 255 255/.22);--pp-eyebrow:#ffc88a;background:var(--pp-shade)}
 .pp-hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
 .pp-hero__shade{position:absolute;inset:0;background:linear-gradient(135deg,color-mix(in srgb,var(--pp-shade) 90%,transparent),color-mix(in srgb,var(--pp-shade) 58%,transparent))}
-.pp-hero__grid{position:relative;display:grid;gap:var(--pp-stack);align-items:center;padding-block:calc(1.25rem + clamp(1.5rem,4vw,2.75rem)) clamp(3rem,6vw,4.5rem)}
+.pp-hero__grid{position:relative;display:grid;gap:var(--pp-stack);align-items:center;padding-block:calc(var(--pp-hdr) + clamp(2rem,5vw,3.5rem)) clamp(3rem,6vw,4.5rem)}
 @media(min-width:60rem){.pp-hero.has-media .pp-hero__grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(2.5rem,5vw,4.5rem)}}
 .pp-hero__copy{display:grid;gap:1.25rem;justify-items:center;text-align:center}
 .pp-hero.has-media .pp-hero__copy,.pp-hero.is-left .pp-hero__copy{justify-items:start;text-align:left}
@@ -115,18 +116,6 @@ body{margin:0}
 .pp-hero__sub{color:var(--pp-muted);font-size:clamp(1.05rem,1.8vw,1.25rem);max-width:36rem}
 .pp-offer{color:var(--pp-muted)}
 @media(max-width:36rem){.pp-actions{display:grid;grid-template-columns:1fr;width:100%}.pp-actions .pp-btn{width:100%}}
-
-/* live banner: Aisle Shop News brand colors & industry-standard marquee speed */
-.pp-live-banner{position:relative;z-index:2;width:100%;margin-top:4.25rem;overflow:hidden;background:linear-gradient(90deg,color-mix(in srgb,var(--pp-accent) 78%,var(--pp-shade)),color-mix(in srgb,var(--pp-blue) 65%,var(--pp-shade)),color-mix(in srgb,var(--pp-coral) 55%,var(--pp-shade)),color-mix(in srgb,var(--pp-orange) 60%,var(--pp-shade)));border-top:1px solid rgb(255 255 255/.18);border-bottom:1px solid rgb(255 255 255/.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff}
-.pp-live-banner__track{display:flex;align-items:center;gap:2.5rem;width:max-content;padding:.5rem 1.25rem;font-size:.8rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;animation:pp-banner-scroll 26s linear infinite}
-.pp-live-banner:hover .pp-live-banner__track{animation-play-state:paused}
-.pp-live-banner__item{display:inline-flex;align-items:center;gap:.55rem}
-.pp-live-banner__dot{width:.45rem;height:.45rem;border-radius:50%;flex:none;background:var(--pp-orange);box-shadow:0 0 8px color-mix(in srgb,var(--pp-orange) 80%,transparent)}
-.pp-live-banner__item:nth-child(4n+2) .pp-live-banner__dot{background:var(--pp-coral);box-shadow:0 0 8px color-mix(in srgb,var(--pp-coral) 80%,transparent)}
-.pp-live-banner__item:nth-child(4n+3) .pp-live-banner__dot{background:var(--pp-blue);box-shadow:0 0 8px color-mix(in srgb,var(--pp-blue) 80%,transparent)}
-@keyframes pp-banner-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-@media(max-width:52rem){.pp-live-banner__track{gap:1.6rem;padding:.45rem 1rem;font-size:.74rem;letter-spacing:.07em;animation-duration:22s}}
-@media(prefers-reduced-motion:reduce){.pp-live-banner__track{animation:none;flex-wrap:wrap;justify-content:center;width:100%}}
 
 /* video card */
 .pp-vcard{display:grid;gap:1rem;border:1px solid var(--pp-line);background:rgb(255 255 255/.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:24px;padding:1.25rem;min-width:0}
@@ -147,6 +136,21 @@ body{margin:0}
 .pp-video__fallback img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3}
 .pp-video__fallback p{position:relative;font-size:.95rem}
 .pp-vcard__cap{color:var(--pp-muted);font-size:.92rem}
+
+/* scrolling banner: two identical groups side by side; the track slides exactly one group width, then loops with no visible reset */
+.pp-banner{position:relative;height:2.15rem;overflow:hidden;display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,color-mix(in srgb,var(--pp-blue) 78%,#0b0620),color-mix(in srgb,var(--pp-accent) 82%,#0b0620) 38%,color-mix(in srgb,var(--pp-coral) 70%,#0b0620) 72%,color-mix(in srgb,var(--pp-orange) 72%,#0b0620))}
+.pp-banner__track{display:flex;width:max-content;will-change:transform;animation:pp-marquee var(--pp-banner-dur,30s) linear infinite}
+.pp-banner:hover .pp-banner__track,.pp-banner.is-paused .pp-banner__track{animation-play-state:paused}
+.pp-banner__group{display:flex;flex:none;align-items:center;gap:2.25rem;padding:0 2.25rem 0 0;margin:0;list-style:none;white-space:nowrap}
+.pp-banner__group li{display:flex;align-items:center;gap:.65rem;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.pp-banner__group li::before{content:"";width:.4rem;height:.4rem;border-radius:50%;background:var(--pp-orange);flex:none}
+.pp-banner__group li:nth-child(3n+1)::before{background:var(--pp-coral)}
+.pp-banner__group li:nth-child(3n+2)::before{background:#8fb1ff}
+.pp-banner__pause{position:absolute;right:.5rem;top:50%;transform:translateY(-50%);width:1.5rem;height:1.5rem;border-radius:50%;border:0;background:rgb(11 6 32/.55);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.pp-banner__pause .icon{width:.75rem;height:.75rem}
+.pp-banner__pause[aria-pressed=false] .pp-bp-play,.pp-banner__pause[aria-pressed=true] .pp-bp-pause{display:none}
+@keyframes pp-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media(prefers-reduced-motion:reduce){.pp-banner__track{animation:none;width:100%;justify-content:center}.pp-banner__group[aria-hidden]{display:none}.pp-banner__group{padding:0}.pp-banner__group li[data-rep]{display:none}.pp-banner__pause{display:none}}
 
 /* highlights strip */
 .pp-strip{list-style:none;margin:0 auto;padding:1.25rem 1.5rem;max-width:72rem;display:flex;flex-wrap:wrap;gap:.6rem 2.25rem;justify-content:center;font-size:.95rem}
@@ -232,7 +236,7 @@ body{margin:0}
 
 /* outline, resources, faq */
 .pp-twocol{display:grid;gap:var(--pp-stack);align-items:start}
-@media(min-width:60rem){.pp-twocol{grid-template-columns:1fr 1fr;gap:clamp(3rem,6vw,5rem)}.pp-sticky{position:sticky;top:6.5rem}}
+@media(min-width:60rem){.pp-twocol{grid-template-columns:1fr 1fr;gap:clamp(3rem,6vw,5rem)}.pp-sticky{position:sticky;top:calc(var(--pp-hdr) + 1.25rem)}}
 .pp-panel{border:1px solid var(--pp-line);border-radius:22px;padding:1.75rem;background:var(--pp-bg);display:grid;gap:1.25rem}
 .pp-panel h3{font-family:var(--pp-font-display);font-weight:500;font-size:1.5rem}
 .pp-panel ol{list-style:none;padding:0;display:grid;gap:1.25rem;counter-reset:o}
@@ -397,7 +401,7 @@ const CONFIG = {
     subhead: "Every holiday comes down to one quiet question: do they know they matter to me? Answer it with more than two dozen sweet and savory treats from around the world, set in a metal basket they’ll keep long after the last bite.",
     offer: "For family, friends, or yourself. **Standard shipping is included in the quoted price.**",
     microcopy: "Add a personal gift message at checkout.",
-    image: "images/basket-hero.jpg", imageAlt: "The Season’s Best gift basket on a holiday table, filled with chocolates, cookies, and savory snacks",
+    image: "images/basket-hero.jpg",         // decorative background photo (no alt text is rendered)
     align: "left",
     /* Product video (replaces the old "Out of the box" panel).
        type "file":    self-hosted MP4. Upload it to /videos (optional webm: "videos/gift-basket.webm").
@@ -407,6 +411,12 @@ const CONFIG = {
              title: "Season’s Best Sweet & Savory Gift Basket video", label: "See it unwrapped", tag: "Gift video",
              caption: "Take a look inside the basket." }
   },
+
+  // Scrolling highlights banner. Items exit on the left while the same items enter on the right, in one endless loop.
+  banner: { enabled: true,
+            position: "above",                    // "below" the nav row (as in your recording) or "above" it
+            speed: 45,                            // pixels per second (higher = faster)
+            items: ["Sweet & savory treats", "Reusable metal basket", "The Season’s Best gift"] },
 
   strip: ["More than two dozen treats", "Reusable metal basket", "Delivered by UPS", "Gift message at checkout"],
 
@@ -550,7 +560,8 @@ const CONFIG = {
     truck: '<path d="M2 6h11v10H2zM13 10h4l4 3v3h-3"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/>',
     lamp: '<path d="M9 18h6m-5 3h4M12 3a6 6 0 0 0-3 11v2h6v-2a6 6 0 0 0-3-11Z"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
-    play: '<path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/>'
+    play: '<path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/>',
+    pause: '<path d="M9 5v14M15 5v14"/>'
   };
   const ic = (n) => `<svg class="icon" aria-hidden="true"><use href="#i-${esc(n in ICONS ? n : "check")}"/></svg>`;
   const sprite = `<svg class="pp-defs" aria-hidden="true"><defs>${Object.keys(ICONS).map((k) => `<symbol id="i-${k}" viewBox="0 0 24 24">${ICONS[k]}</symbol>`).join("")}</defs></svg>`;
@@ -559,6 +570,8 @@ const CONFIG = {
   const vars = { bg: T.bg, surface: T.surface, text: T.text, muted: T.muted, accent: T.accent, "on-accent": T.onAccent, radius: T.radius, blue: T.blue, coral: T.coral, orange: T.orange, shade: T.shade, "font-display": T.fontDisplay, "font-body": T.fontBody };
   Object.keys(vars).forEach((k) => app.style.setProperty("--pp-" + k, vars[k]));
   document.documentElement.style.background = T.bg;
+  const BN = C.banner && C.banner.enabled !== false && (C.banner.items || []).length ? C.banner : null;
+  app.classList.toggle("has-banner", !!BN);
   const fonts = document.getElementById("pp-fonts");
   if (T.fontsHref) fonts.href = T.fontsHref; else fonts.remove();
 
@@ -573,7 +586,7 @@ const CONFIG = {
   setMeta("property", "og:description", C.meta.description);
   setMeta("property", "og:url", pageUrl);
   setMeta("property", "og:locale", (C.site.locale || "en-US").replace("-", "_"));
-  if (C.meta.ogImage) { setMeta("property", "og:image", abs(C.meta.ogImage)); setMeta("name", "twitter:image", abs(C.meta.ogImage)); setMeta("property", "og:image:alt", C.hero.imageAlt); }
+  if (C.meta.ogImage) { setMeta("property", "og:image", abs(C.meta.ogImage)); setMeta("name", "twitter:image", abs(C.meta.ogImage)); setMeta("property", "og:image:alt", C.product.name); }
   if (C.site.url) { const l = document.createElement("link"); l.rel = "canonical"; l.href = C.site.url; document.head.appendChild(l); }
   (function () {
     const g = [
@@ -595,6 +608,8 @@ const CONFIG = {
   const idA = (s) => (s.id ? ` id="${esc(s.id)}"` : "");
   const head = (s, tag, center) => (s.eyebrow || s.title || s.lede) ? `<div class="pp-head${center ? " pp-head--center" : ""}">${s.eyebrow ? `<p class="pp-eyebrow">${esc(s.eyebrow)}</p>` : ""}${s.title ? `<${tag || "h2"} class="pp-h2">${br(s.title)}${s.accent ? `<br><span class="pp-accent">${esc(s.accent)}</span>` : ""}</${tag || "h2"}>` : ""}${s.lede ? `<p class="pp-lede">${rich(s.lede)}</p>` : ""}</div>` : "";
   const sbtn = (b) => !b ? "" : b.inquiry != null ? (HQ ? `<button class="pp-btn" type="button" data-inquiry="${esc(b.inquiry)}" aria-haspopup="dialog">${esc(b.label)} ${ic("arrow")}</button>` : "") : `<a class="pp-btn" href="${esc(b.href)}">${esc(b.label)} ${ic("arrow")}</a>`;
+
+  const bannerHTML = BN ? `<div class="pp-banner" id="pp-banner" role="group" aria-label="Featured highlights"><div class="pp-banner__track"><ul class="pp-banner__group"></ul><ul class="pp-banner__group" aria-hidden="true"></ul></div><button class="pp-banner__pause" type="button" aria-pressed="false" aria-label="Pause scrolling banner"><span class="pp-bp-pause">${ic("pause")}</span><span class="pp-bp-play">${ic("play")}</span></button></div>` : "";
 
   // Product video: self-hosted file, or a YouTube/Vimeo facade that loads the player only after a click.
   const videoHTML = (v, bare) => {
@@ -708,26 +723,16 @@ const CONFIG = {
 
   app.innerHTML = sprite + `
   <a class="pp-skip" href="#main">Skip to content</a>
-  <header class="pp-header" id="pp-header"><div class="pp-wrap pp-header__in">
+  <header class="pp-header" id="pp-header">${BN && BN.position === "above" ? bannerHTML : ""}<div class="pp-wrap pp-header__in">
     <a class="pp-logo" href="#top"><img src="${esc(C.brand.logo.mark)}" alt="${esc(C.brand.name)}" width="240" height="194"></a>
     <nav class="pp-links" id="pp-links" aria-label="Main navigation">${(C.nav || []).map((n) => `<a href="${esc(n.href)}">${esc(n.label)}</a>`).join("")}${buy(false)}</nav>
     ${C.account ? `<a class="pp-account" href="${esc(C.account.href)}">${esc(C.account.label)} ${ic("arrow")}</a>` : ""}
     <button class="pp-menu-btn" type="button" id="pp-menu" aria-expanded="false" aria-controls="pp-links" aria-label="Menu">${ic("menu")}</button>
-  </div></header>
+  </div>${BN && BN.position !== "above" ? bannerHTML : ""}</header>
 
   <main id="main"><span id="top"></span>
   <section class="pp-hero${vid ? " has-media" : hero.align === "left" ? " is-left" : ""}" id="pp-hero" aria-labelledby="hero-title">
-    <img class="pp-hero__img" src="${esc(hero.image)}" alt="${esc(hero.imageAlt)}" fetchpriority="high"><div class="pp-hero__shade"></div>
-    <div class="pp-live-banner" role="region" aria-label="Featured seasonal highlight">
-      <div class="pp-live-banner__track">
-        <span class="pp-live-banner__item"><span class="pp-live-banner__dot" aria-hidden="true"></span>The season’s best gift</span>
-        <span class="pp-live-banner__item"><span class="pp-live-banner__dot" aria-hidden="true"></span>Sweet &amp; savory treats</span>
-        <span class="pp-live-banner__item"><span class="pp-live-banner__dot" aria-hidden="true"></span>Reusable metal basket</span>
-        <span class="pp-live-banner__item" aria-hidden="true"><span class="pp-live-banner__dot"></span>The season’s best gift</span>
-        <span class="pp-live-banner__item" aria-hidden="true"><span class="pp-live-banner__dot"></span>Sweet &amp; savory treats</span>
-        <span class="pp-live-banner__item" aria-hidden="true"><span class="pp-live-banner__dot"></span>Reusable metal basket</span>
-      </div>
-    </div>
+    <img class="pp-hero__img" src="${esc(hero.image)}" alt="" aria-hidden="true" fetchpriority="high"><div class="pp-hero__shade"></div>
     <div class="pp-wrap pp-hero__grid">
       <div class="pp-hero__copy">
         ${hero.eyebrow ? `<p class="pp-eyebrow">${esc(hero.eyebrow)}</p>` : ""}
@@ -759,7 +764,7 @@ const CONFIG = {
     </div>
     <div class="pp-footer__bot"><span>© ${new Date().getFullYear()} ${esc(B.legalName)}. All rights reserved.</span>${B.email ? `<a href="mailto:${esc(B.email)}" class="pp-flink">${esc(B.email)}</a>` : ""}</div>
     ${B.marketplace === "Amazon" ? `<p class="pp-fine">Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.</p>` : ""}
-    <p class="pp-fine">This template design is hosted, powered, and managed by MicroBurstmedia, a digital marketing network &amp; AI tech startup.</p>
+    <p class="pp-fine">This template design is hosted by GitHub, powered by artificial intelligence software, and managed by MicroBurstMedia, a digital marketing network &amp; AI tech startup.</p>
   </div></footer>
 
   <aside class="pp-bar" id="pp-bar" aria-label="Quick purchase"><span class="pp-bar__name">${esc(C.product.name)}</span>${C.price ? `<span class="pp-muted">${esc(C.price.display)}</span>` : ""}${HQ ? `<button class="pp-btn pp-btn--ghost" type="button" data-inquiry="general" aria-haspopup="dialog">Ask</button>` : ""}${buy(false)}</aside>
@@ -798,6 +803,9 @@ const CONFIG = {
   /* ---------- behavior ---------- */
   const $ = (s, r) => (r || app).querySelector(s), $$ = (s, r) => Array.from((r || app).querySelectorAll(s));
   const html = document.documentElement;
+
+  // decorative background photos: if one is missing, hide it (never show broken-image text)
+  $$(".pp-hero__img,.pp-quote__bg").forEach((img) => { const hide = () => { img.style.display = "none"; }; if (img.complete && img.naturalWidth === 0) hide(); else img.addEventListener("error", hide); });
 
   // dialogs
   const dlgOpen = (d, from) => { d._from = from || document.activeElement; if (d.open) return; if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", ""); html.classList.add("pp-lock"); };
@@ -887,10 +895,33 @@ const CONFIG = {
       if (e.target !== v && e.target !== last) return;
       const fb = document.createElement("div"); fb.className = "pp-video__fallback";
       const po = v.getAttribute("poster");
-      fb.innerHTML = (po ? '<img src="' + esc(po) + '" alt="">' : "") + "<p>This video isn’t available right now. Please check back soon.</p>";
+      fb.innerHTML = (po ? '<img src="' + esc(po) + '" alt="" onerror="this.remove()">' : "") + "<p>This video isn’t available right now. Please check back soon.</p>";
       v.replaceWith(fb);
     }, true);
   });
+
+  // banner: seamless marquee. Each group holds enough copies of the items to be wider than the screen,
+  // and the second group is an exact twin, so what leaves on the left is what enters on the right.
+  if (BN) {
+    const bn = $("#pp-banner"), groups = $$(".pp-banner__group", bn), track = $(".pp-banner__track", bn), pauseBtn = $(".pp-banner__pause", bn);
+    const set = BN.items.map((t) => "<li>" + esc(t) + "</li>").join("");
+    const speed = Math.max(10, Number(BN.speed) || 45);
+    let lastW = 0;
+    const buildBanner = () => {
+      groups[0].innerHTML = set;
+      const setW = groups[0].getBoundingClientRect().width || 1;
+      const copies = Math.max(1, Math.ceil(bn.clientWidth / setW));
+      let h = "";
+      for (let k = 0; k < copies; k++) h += set.replace(/<li>/g, k ? '<li data-rep aria-hidden="true">' : "<li>");
+      groups.forEach((g) => { g.innerHTML = h; });
+      track.style.setProperty("--pp-banner-dur", (groups[0].getBoundingClientRect().width / speed).toFixed(2) + "s");
+      lastW = bn.clientWidth;
+    };
+    buildBanner();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildBanner);
+    let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(bn.clientWidth - lastW) > 40) buildBanner(); }, 200); });
+    pauseBtn.addEventListener("click", () => { const p = bn.classList.toggle("is-paused"); pauseBtn.setAttribute("aria-pressed", String(p)); pauseBtn.setAttribute("aria-label", p ? "Play scrolling banner" : "Pause scrolling banner"); });
+  }
 
   // header: stuck state, mobile menu, scrollspy
   const hdr = $("#pp-header"), menu = $("#pp-menu");
