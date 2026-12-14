@@ -349,7 +349,8 @@ body{margin:0}
    Text supports **bold**; use \n for a line break in titles.
    ===================================================================== */
 const CONFIG = {
-  brand:   { name: "Aisle Shop News", logo: { mark: "images/logo-mark.png", full: "images/logo-full.png", alt: "Aisle Shop News: Stay informed, shop with confidence" } },
+  brand:   { name: "Aisle Shop News", logo: { mark: "https://64.media.tumblr.com/1c3ea1edfbc6f7655d80994e236ac494/7f95a740427c64cc-cb/s1280x1920/e17b32c728af4b7c9c4fae4ecb2023f99429bd75.pnj",
+    full: "https://64.media.tumblr.com/1c3ea1edfbc6f7655d80994e236ac494/7f95a740427c64cc-cb/s1280x1920/e17b32c728af4b7c9c4fae4ecb2023f99429bd75.pnj", alt: "Aisle Shop News: Stay informed, shop with confidence" } },
   product: { name: "Season’s Best Sweet & Savory Gift Basket" },
 
   site: { url: "", locale: "en-US", themeColor: "#1b1038" },   // url = your final https address (enables canonical + schema URLs)
@@ -401,15 +402,17 @@ const CONFIG = {
     subhead: "Every holiday comes down to one quiet question: do they know they matter to me? Answer it with more than two dozen sweet and savory treats from around the world, set in a metal basket they’ll keep long after the last bite.",
     offer: "For family, friends, or yourself. **Standard shipping is included in the quoted price.**",
     microcopy: "Add a personal gift message at checkout.",
-    image: "images/basket-hero.jpg",         // decorative background photo (no alt text is rendered)
+    image: "https://64.media.tumblr.com/1c3ea1edfbc6f7655d80994e236ac494/7f95a740427c64cc-cb/s1280x1920/e17b32c728af4b7c9c4fae4ecb2023f99429bd75.pnj",         // decorative background photo (no alt text is rendered)
     align: "left",
     /* Product video (replaces the old "Out of the box" panel).
-       type "file":    self-hosted MP4. Upload it to /videos (optional webm: "videos/gift-basket.webm").
-       type "youtube": id: "VIDEO_ID"     type "vimeo": id: "VIDEO_ID"   (loads only after the visitor presses play)
+       type "file":    self-hosted or raw video URL in src (optional webm: "videos/gift-basket.webm").
+       type "youtube": pass a full YouTube URL in url (or id: "VIDEO_ID")   type "vimeo": id: "VIDEO_ID"
+       autoplay: true (plays automatically on load)   loop: true (loops continuously)   muted: true (recommended for browser autoplay)
        Optional captions: tracks: [{ src: "videos/captions-en.vtt", lang: "en", label: "English", default: true }] */
-    video: { type: "file", src: "videos/gift-basket.mp4", poster: "images/basket-hero.jpg",
-             title: "Season’s Best Sweet & Savory Gift Basket video", label: "See it unwrapped", tag: "Gift video",
-             caption: "Take a look inside the basket." }
+    video: { type: "youtube", src: "",
+             url: "https://www.youtube.com/watch?v=7JtRG717hv0",
+             title: "Season’s Best Sweet & Savory Gift Basket video", label: "See it showcased!", tag: "Gift Presentation",
+             caption: "Watch a sneak preview." }
   },
 
   // Scrolling highlights banner. Items exit on the left while the same items enter on the right, in one endless loop.
@@ -426,7 +429,7 @@ const CONFIG = {
       items: [ { title: "For the ones far away", text: "Miles and calendars get in the way. A basket on the doorstep closes the distance for an afternoon." },
                { title: "For the one who’s hard to shop for", text: "When you’re not sure what they love, abundance is a kind answer. Something sweet, something savory, something to share." },
                { title: "For you, the one who gives to everyone", text: "You remember the birthdays, host the dinners, and wrap the presents. Let something beautiful arrive for you this time." } ],
-      image: "images/basket-open.jpg", imageAlt: "The open gift basket filled with chocolates, cookies, and savory snacks", imageSide: "right" },
+      image: "https://64.media.tumblr.com/1c3ea1edfbc6f7655d80994e236ac494/7f95a740427c64cc-cb/s1280x1920/e17b32c728af4b7c9c4fae4ecb2023f99429bd75.pnj", imageAlt: "The open gift basket filled with chocolates, cookies, and savory snacks", imageSide: "right" },
 
     { type: "quote", quote: "“A table set for two, delivered anywhere.”",
       body: "Think of it as a small table you can send across any distance. Pour the tea, pass the cookies, and for a little while you’re sitting together.",
@@ -443,7 +446,7 @@ const CONFIG = {
       items: [ { title: "The sweet side", text: "Lindt Lindor truffles, Choco Voglia hazelnut praline chocolate, Truffettes de France, Laurieri almond biscotti, and Panearte Limoncelli cookies, to name a few." },
                { title: "The savory side", text: "La Spiga rosemary crostini, Bella Campagna mixed olives, Vino e Formaggio smoked Gouda spread, and Feridies Happy Hour Heat snack mix." },
                { title: "The quiet moment", text: "Ahmad Tea English Tea No. 1, for the pause between the sweet and the savory." } ],
-      image: "images/basket-treats.jpg", imageAlt: "A close-up of the chocolates, cookies, olives, and crostini in the gift basket", imageSide: "left" },
+      image: "https://64.media.tumblr.com/1c3ea1edfbc6f7655d80994e236ac494/7f95a740427c64cc-cb/s1280x1920/e17b32c728af4b7c9c4fae4ecb2023f99429bd75.pnj", imageAlt: "A close-up of the chocolates, cookies, olives, and crostini in the gift basket", imageSide: "left" },
 
     { type: "columns", eyebrow: "The full list", title: "Everything in the basket.", lede: "Brands and items as listed by Costco. Please read the label on each product before you eat.",
       columns: [
@@ -457,7 +460,7 @@ const CONFIG = {
       items: [ { title: "Made to be reused", text: "Use it again and again for years to come." },
                { title: "Dressed for gifting", text: "Finished with satin and opaque ribbon, so it arrives ready to give." },
                { title: "A generous presence", text: "Gift size 20 × 7 × 12.5 inches, so it makes an entrance." } ],
-      image: "images/basket-keepsake.jpg", imageAlt: "The embossed metal basket tied with satin ribbon", imageSide: "right" },
+      image: "https://64.media.tumblr.com/1c3ea1edfbc6f7655d80994e236ac494/7f95a740427c64cc-cb/s1280x1920/e17b32c728af4b7c9c4fae4ecb2023f99429bd75.pnj", imageAlt: "The embossed metal basket tied with satin ribbon", imageSide: "right" },
 
     { type: "plans", id: "options", eyebrow: "Your options", title: "Choose how you give.",
       // To add tiers, add more cards to groups[0].plans. A card with no href opens the ask-a-question form pre-selected.
@@ -611,13 +614,45 @@ const CONFIG = {
 
   const bannerHTML = BN ? `<div class="pp-banner" id="pp-banner" role="group" aria-label="Featured highlights"><div class="pp-banner__track"><ul class="pp-banner__group"></ul><ul class="pp-banner__group" aria-hidden="true"></ul></div><button class="pp-banner__pause" type="button" aria-pressed="false" aria-label="Pause scrolling banner"><span class="pp-bp-pause">${ic("pause")}</span><span class="pp-bp-play">${ic("play")}</span></button></div>` : "";
 
-  // Product video: self-hosted file, or a YouTube/Vimeo facade that loads the player only after a click.
+  const parseYouTubeId = (rawUrl) => {
+    if (!rawUrl) return "";
+    const m = String(rawUrl).match(/(?:youtube\.com\/(?:watch\?.*v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+    return m ? m[1] : "";
+  };
+
+  // Product video: supports raw video URL or YouTube/Vimeo URL/ID, with optional autoplay, loop, and mute while keeping full player controls.
   const videoHTML = (v, bare) => {
-    if (!v || (v.type === "file" || !v.type ? !v.src : !v.id)) return "";
+    if (!v) return "";
+    const ytId = v.type === "youtube" ? (v.id || parseYouTubeId(v.url)) : "";
+    const mediaId = v.type === "youtube" ? ytId : v.id;
+    if ((v.type === "file" || !v.type) ? !v.src : !mediaId) return "";
     const ttl = esc(v.title || C.product.name + " video");
-    const media = (v.type === "youtube" || v.type === "vimeo")
-      ? `<button class="pp-video__facade" type="button" data-video="${v.type}" data-id="${esc(v.id)}" data-title="${ttl}" aria-label="Play video: ${ttl}">${v.poster ? `<img src="${esc(v.poster)}" alt="" loading="lazy" decoding="async">` : ""}<span class="pp-video__btn">${ic("play")}</span></button>`
-      : `<video controls playsinline preload="metadata"${v.poster ? ` poster="${esc(v.poster)}"` : ""} aria-label="${ttl}">${v.webm ? `<source src="${esc(v.webm)}" type="video/webm">` : ""}<source src="${esc(v.src)}" type="video/mp4">${(v.tracks || []).map((t) => `<track kind="captions" src="${esc(t.src)}" srclang="${esc(t.lang)}" label="${esc(t.label)}"${t.default ? " default" : ""}>`).join("")}Your browser can’t play this video. <a href="${esc(v.src)}">Download it</a>.</video>`;
+    const auto = v.autoplay !== false;
+    const loop = v.loop !== false;
+    const muted = v.muted !== false;
+    let media = "";
+    if (v.type === "youtube") {
+      const qs = new URLSearchParams({
+        autoplay: auto ? "1" : "0",
+        mute: muted ? "1" : "0",
+        loop: loop ? "1" : "0",
+        ...(loop ? { playlist: mediaId } : {}),
+        rel: "0",
+        modestbranding: "1",
+        playsinline: "1"
+      });
+      media = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(mediaId)}?${qs.toString()}" title="${ttl}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    } else if (v.type === "vimeo") {
+      const qs = new URLSearchParams({
+        autoplay: auto ? "1" : "0",
+        muted: muted ? "1" : "0",
+        loop: loop ? "1" : "0",
+        dnt: "1"
+      });
+      media = `<iframe src="https://player.vimeo.com/video/${encodeURIComponent(mediaId)}?${qs.toString()}" title="${ttl}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    } else {
+      media = `<video controls${auto ? " autoplay" : ""}${loop ? " loop" : ""}${muted ? " muted" : ""} playsinline preload="metadata"${v.poster ? ` poster="${esc(v.poster)}"` : ""} aria-label="${ttl}">${v.webm ? `<source src="${esc(v.webm)}" type="video/webm">` : ""}<source src="${esc(v.src)}" type="video/mp4">${(v.tracks || []).map((t) => `<track kind="captions" src="${esc(t.src)}" srclang="${esc(t.lang)}" label="${esc(t.label)}"${t.default ? " default" : ""}>`).join("")}Your browser can’t play this video. <a href="${esc(v.src)}">Download it</a>.</video>`;
+    }
     return `<div class="pp-vcard${bare ? " is-bare" : ""}">${v.label || v.tag ? `<div class="pp-vcard__head"><span class="pp-small">${esc(v.label || "")}</span>${v.tag ? `<span class="pp-tag">${esc(v.tag)}</span>` : ""}</div>` : ""}<div class="pp-video">${media}</div>${v.caption ? `<p class="pp-vcard__cap">${esc(v.caption)}</p>` : ""}</div>`;
   };
 
@@ -694,7 +729,7 @@ const CONFIG = {
         [B.food ? "Ingredients and allergens" : "Certifications and compliance", B.food ? "Product labels, ingredients, and allergen statements come from the manufacturers and may change. Always read the label on every item you receive, especially if you or the recipient has a food allergy or dietary restriction. This gift includes products made with wheat, milk, eggs, soy, peanuts, tree nuts, and sesame." : `Certifications and regulatory marks mentioned on this page are as reported by the manufacturer and apply only to the product as sold. Documentation is available on request at ${E}.`]] },
       { id: "cookies", title: "Cookie Policy", blocks: [
         ["Our use of cookies", B.analytics ? `This site uses ${B.analytics} to understand how visitors use the page. These tools may set cookies or similar technologies that collect usage data.` : "This site does not set its own cookies and does not use advertising or analytics trackers."],
-        ["Third parties", `${gf ? "The site loads fonts from Google Fonts, which may receive your IP address and browser details. " : ""}${/youtube|vimeo/.test(vt) ? "Embedded video from " + (vt === "vimeo" ? "Vimeo" : "YouTube") + " loads only after you press play and may set cookies or collect usage data under its own policy. " : ""}If you follow a link to ${m || "our checkout"} or another site, that site may set cookies under its own policy.`],
+        ["Third parties", `${gf ? "The site loads fonts from Google Fonts, which may receive your IP address and browser details. " : ""}${/youtube|vimeo/.test(vt) ? "Embedded video from " + (vt === "vimeo" ? "Vimeo" : "YouTube") + " may set cookies or collect usage data under its own policy. " : ""}If you follow a link to ${m || "our checkout"} or another site, that site may set cookies under its own policy.`],
         ["Your choices", "Most browsers let you block or delete cookies and similar technologies. Doing so will not stop this page from working."],
         ["Contact", contact]] },
       { id: "accessibility", title: "Accessibility", blocks: [
@@ -764,7 +799,7 @@ const CONFIG = {
     </div>
     <div class="pp-footer__bot"><span>© ${new Date().getFullYear()} ${esc(B.legalName)}. All rights reserved.</span>${B.email ? `<a href="mailto:${esc(B.email)}" class="pp-flink">${esc(B.email)}</a>` : ""}</div>
     ${B.marketplace === "Amazon" ? `<p class="pp-fine">Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.</p>` : ""}
-    <p class="pp-fine">This template design is hosted by GitHub, powered by artificial intelligence software, and managed by MicroBurstMedia, a digital marketing network &amp; AI tech startup.</p>
+    <p class="pp-fine">This template is hosted and powered by GitHub. Manage and operated by MicroBurstMedia, a digital marketing network &amp; AI tech startup.</p>
   </div></footer>
 
   <aside class="pp-bar" id="pp-bar" aria-label="Quick purchase"><span class="pp-bar__name">${esc(C.product.name)}</span>${C.price ? `<span class="pp-muted">${esc(C.price.display)}</span>` : ""}${HQ ? `<button class="pp-btn pp-btn--ghost" type="button" data-inquiry="general" aria-haspopup="dialog">Ask</button>` : ""}${buy(false)}</aside>
@@ -881,15 +916,16 @@ const CONFIG = {
     else if (app.__openInq) app.__openInq(t.dataset.inquiry, t);
   });
 
-  // product video: YouTube/Vimeo load only on click; self-hosted file falls back gracefully if it can't load
+  // product video: YouTube/Vimeo load on click if facade is used; self-hosted file falls back gracefully if it can't load
   $$("[data-video]").forEach((b) => b.addEventListener("click", () => {
     const id = encodeURIComponent(b.dataset.id), yt = b.dataset.video === "youtube";
     const f = document.createElement("iframe");
-    f.src = yt ? "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&modestbranding=1&playsinline=1" : "https://player.vimeo.com/video/" + id + "?autoplay=1&dnt=1";
+    f.src = yt ? "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&mute=1&loop=1&playlist=" + id + "&rel=0&modestbranding=1&playsinline=1" : "https://player.vimeo.com/video/" + id + "?autoplay=1&muted=1&loop=1&dnt=1";
     f.title = b.dataset.title; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
     b.replaceWith(f); f.focus();
   }));
   $$(".pp-video video").forEach((v) => {
+    if (v.hasAttribute("autoplay")) v.play().catch(() => {});
     const srcs = v.querySelectorAll("source"), last = srcs[srcs.length - 1];
     v.addEventListener("error", (e) => {
       if (e.target !== v && e.target !== last) return;
